@@ -158,7 +158,7 @@ const firstNames = [
 const namePrefix = [
     "Ek", "Järn", "Berg", "Sten", "Guld", "Silver",
     "Björk", "Lind", "Frost", "Storm", "Varg", "Ulv",
-    "Ask", "Alm", "Stor", "Lind", "Ären"
+    "Ask", "Alm", "Stor", "Ären"
 ];
 
 const nameSuffix = [
@@ -191,7 +191,16 @@ function generateLastName() {
     if (roll < 0.20) return randomFrom(simpleLastNames);
     if (roll < 0.40) return randomFrom(standaloneLastNames);
 
-    return randomFrom(namePrefix) + randomFrom(nameSuffix);
+    // Undvik att delarna upprepar varandra (t.ex. Lind+lind, Berg+berg, Storm+orm)
+    let prefix, suffix, p, q;
+    do {
+        prefix = randomFrom(namePrefix);
+        suffix = randomFrom(nameSuffix);
+        p = prefix.toLowerCase();
+        q = suffix.toLowerCase();
+    } while (q.startsWith(p) || p.endsWith(q));
+
+    return prefix + suffix;
 }
 
 
@@ -217,7 +226,9 @@ const upbringingBackgrounds = [
    HUD & HÅR
 ---------------------------------------------- */
 
-const skinTones = ['#FFF5E1', '#FFEBCC', '#FCE2C4', '#F9D5B1', '#E9BC99'];
+// Nordisk medeltid: övervägande ljusa toner, dämpad palett (grå/beige).
+// De två sista är en svag rosig nyans — bara en hint.
+const skinTones = ['#FFF5E1', '#FFEBCC', '#FCE2C4', '#F9D5B1', '#E9BC99', '#F5DAD0', '#EDCABC'];
 
 const hairPalette = {
     light:  ['#D2B48C', '#E5C29F', '#DEB887', '#C5A059'],
